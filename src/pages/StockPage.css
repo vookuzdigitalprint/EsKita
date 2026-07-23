@@ -1,0 +1,36 @@
+.restock-name {
+  font-weight: 600;
+  margin: 4px 0 14px;
+  color: var(--text);
+}
+.status-ok {
+  background: rgba(21, 128, 61, 0.12);
+  color: var(--brand);
+}
+.status-low {
+  background: rgba(217, 119, 6, 0.14);
+  color: var(--warning);
+}
+.status-out {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.stock-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+.stock-badge.ok {
+  background: rgba(21, 128, 61, 0.12);
+  color: var(--brand);
+}
+.stock-badge.low {
+  background: rgba(217, 119, 6, 0.14);
+  color: var(--warning);
+}
+.stock-badge.out {
+  background: var(--danger-soft);
+  color: var(--danger);
+}

@@ -1,0 +1,142 @@
+:root {
+  /* Brand EsKita - tema hijau tua */
+  --brand: #15803d;
+  --brand-dark: #14532d;
+  --brand-light: #dcfce7;
+  --brand-accent: #22c55e;
+
+  --bg: #f2f5f2;
+  --surface: #ffffff;
+  --border: #dce5dc;
+  --text: #14261a;
+  --text-muted: #5c6b60;
+
+  --success: #15803d;
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --warning: #d97706;
+
+  /* alias dipakai halaman laporan, disesuaikan dengan tema dinamis */
+  --brand-2: var(--brand-accent);
+  --brand-soft: var(--brand-light);
+  --text-2: var(--text-muted);
+  --warn: var(--warning);
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+}
+
+[data-theme="dark"] {
+  --bg: #0f1512;
+  --surface: #1a211d;
+  --border: #2c352f;
+  --text: #e6ede8;
+  --text-muted: #94a49a;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Sembunyikan scrollbar di semua elemen tapi tetap bisa scroll */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge lama */
+}
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge, WebKit */
+  width: 0;
+  height: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  transition: filter 0.15s ease, background 0.15s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  padding: 10px 16px;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-dark);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 10px 16px;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+svg {
+  display: block;
+}
