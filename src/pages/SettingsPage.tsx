@@ -112,11 +112,37 @@ type TabProps = {
 };
 
 function ProfileTab({ draft, setField, onSave }: TabProps) {
+  const user = useAuthStore((s) => s.user)!;
+  const logout = useAuthStore((s) => s.logout);
+  const [isDeleting, setIsDeleting] = useState(false);
+
   const onLogo = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const dataUrl = await resizeImageFile(file, { maxSize: 200, quality: 0.85 });
     setField("logo", dataUrl);
+  };
+
+  const handleDeleteAccount = async () => {
+    const confirm1 = window.confirm("PERINGATAN: Tindakan ini tidak bisa dibatalkan. Seluruh data toko (penjualan, produk, karyawan) akan dihapus permanen. Yakin?");
+    if (!confirm1) return;
+    
+    const confirm2 = window.prompt("Ketik 'HAPUS' (tanpa tanda kutip) untuk melanjutkan penghapusan permanen.");
+    if (confirm2 !== "HAPUS") {
+      alert("Konfirmasi dibatalkan. Data Anda aman.");
+      return;
+    }
+
+    try {
+      setIsDeleting(true);
+      const { deleteTenantAndData } = await import("@/lib/deleteTenant");
+      await deleteTenantAndData(user.tenantId);
+      alert("Akun dan seluruh data toko berhasil dihapus.");
+      logout();
+    } catch (e: any) {
+      alert("Gagal menghapus data: " + e.message);
+      setIsDeleting(false);
+    }
   };
 
   return (
@@ -184,6 +210,24 @@ function ProfileTab({ draft, setField, onSave }: TabProps) {
           Simpan Perubahan
         </button>
       </div>
+
+      {user.role === "owner" && (
+        <div className="card" style={{ marginTop: "3rem", border: "1px solid var(--danger)", background: "rgba(220,53,69,0.05)" }}>
+          <h2 style={{ color: "var(--danger)", fontSize: "1.2rem", marginBottom: "0.5rem" }}>Hapus Akun & Toko</h2>
+          <p style={{ marginBottom: "1rem", color: "var(--text)", fontSize: "0.95rem" }}>
+            Tindakan ini akan menghapus <strong>seluruh data secara permanen</strong> termasuk profil, produk, stok, riwayat transaksi, dan akun seluruh karyawan.
+          </p>
+          <button 
+            type="button"
+            className="btn-primary" 
+            style={{ backgroundColor: "var(--danger)", opacity: isDeleting ? 0.7 : 1 }}
+            disabled={isDeleting}
+            onClick={handleDeleteAccount}
+          >
+            {isDeleting ? "Menghapus..." : "Hapus Permanen (Berbahaya)"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
