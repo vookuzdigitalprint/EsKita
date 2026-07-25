@@ -9,6 +9,7 @@ import { ReportsPage } from "@/pages/ReportsPage";
 import { StockPage } from "@/pages/StockPage";
 import { UsersPage } from "@/pages/UsersPage";
 import { SettingsPage } from "@/pages/SettingsPage";
+import { CashPage } from "@/pages/CashPage";
 
 export const router = createHashRouter([
   { path: "/login", element: <LoginPage /> },
@@ -23,6 +24,7 @@ export const router = createHashRouter([
     children: [
       { index: true, element: <Navigate to="/pos" replace /> },
       { path: "pos", element: <PosPage /> },
+      { path: "cash", element: <CashPage /> },
       { path: "dashboard", element: <ReportsPage /> },
       { path: "stock", element: <StockPage /> },
       { path: "products", element: <ProductsPage /> },

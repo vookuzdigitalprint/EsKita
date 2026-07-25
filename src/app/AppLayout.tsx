@@ -18,6 +18,7 @@ interface NavItem {
 
 const NAV: NavItem[] = [
   { to: "/pos", label: "Kasir", icon: "receipt", permission: "sale.create" },
+  { to: "/cash", label: "Kelola Kas", icon: "wallet", permission: "shift.manage" },
   { to: "/dashboard", label: "Dashboard", icon: "chart", permission: "report.view" },
   { to: "/stock", label: "Stok", icon: "box", permission: "product.view" },
   { to: "/products", label: "Produk", icon: "tag", permission: "product.view" },

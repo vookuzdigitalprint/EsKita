@@ -4,7 +4,7 @@ import { collection, query, where, getDocs, writeBatch, doc, deleteDoc } from "f
 export async function deleteTenantAndData(tenantId: string) {
   if (!tenantId) throw new Error("Tenant ID kosong");
 
-  const collections = ["categories", "products", "users", "orders", "ingredients"];
+  const collections = ["categories", "products", "users", "orders", "ingredients", "cash_transactions"];
   
   for (const collName of collections) {
     const q = query(collection(db, collName), where("tenantId", "==", tenantId));

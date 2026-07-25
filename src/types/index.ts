@@ -70,6 +70,18 @@ export interface Payment {
 
 export type OrderStatus = "open" | "paid" | "void";
 
+export type CashTransactionType = "kas_awal" | "pemasukan" | "pengeluaran";
+
+export interface CashTransaction {
+  id: string;
+  tenantId: string;
+  type: CashTransactionType;
+  amount: number;
+  description: string;
+  userId: string;
+  createdAt: string;
+}
+
 export interface Order {
   id: string;
   tenantId: string;
